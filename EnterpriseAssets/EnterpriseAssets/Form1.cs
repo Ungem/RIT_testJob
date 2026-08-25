@@ -29,11 +29,101 @@ namespace EnterpriseAssets
 
         private void addButton_Click(object sender, EventArgs e)
         {
+            Form2 typeDialog = new Form2();
+            if (typeDialog.ShowDialog(this) == DialogResult.OK)
+            {
+                var newAssetType = typeDialog.SelectedAssetType;
+                switch (newAssetType)
+                {
+                    case AssetType.Money:
+                        ShowCreateMoneyDialog();
+                        break;
+                    case AssetType.RealEstate:
+                        ShowCreateRealEstateDialog();
+                        break;
+                    case AssetType.RealObject:
+                        ShowCreateRealObjectDialog();
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
 
         #endregion
 
         #region Методы
+
+        private Money CreateNewMoneyAsset(string name, MoneyType moneyType, CurrencyType currency, decimal amount)
+        {
+            var asset = new Money(name, moneyType, currency, amount);
+            return asset;
+        }
+
+        private BankAccount CreateNewBankAsset(string name, MoneyType moneyType, CurrencyType currency, decimal amount, 
+            string bankName, int accountNumber)
+        {
+            var asset = new BankAccount(name, moneyType, currency, amount, bankName, accountNumber);
+            return asset;
+        }
+
+        private AlternativePayment CreateNewAnotherMoneyAsset(string name, MoneyType moneyType, CurrencyType currency, 
+            decimal amount, string paymentType)
+        {
+            var asset = new AlternativePayment(name, moneyType, currency, amount, paymentType);
+            return asset;
+        }
+
+        /// <summary>
+        /// Покеазать диалог создания актива денежных средств.
+        /// </summary>
+        private void ShowCreateMoneyDialog()
+        {
+            Form3 assetDialog = new Form3();
+            if (assetDialog.ShowDialog(this) == DialogResult.OK)
+            {
+                Asset asset = null;
+                switch (assetDialog.SelectedMoneyType)
+                {
+                    case MoneyType.Cash:
+                        asset = CreateNewMoneyAsset(assetDialog.nameTextBox.Text, assetDialog.SelectedMoneyType, 
+                            assetDialog.SelectedCurrencyType, assetDialog.Amount);
+                        break;
+                    case MoneyType.Bank:
+                        asset = CreateNewBankAsset(assetDialog.nameTextBox.Text, assetDialog.SelectedMoneyType, 
+                            assetDialog.SelectedCurrencyType, assetDialog.Amount, assetDialog.bankNameTextBox.Text, 
+                            assetDialog.AccountNumber);
+                        break;
+                    case MoneyType.Another:
+                        asset = CreateNewAnotherMoneyAsset(assetDialog.nameTextBox.Text, assetDialog.SelectedMoneyType, 
+                            assetDialog.SelectedCurrencyType, assetDialog.Amount, assetDialog.paymentTypeTextBox.Text);
+                        break;
+                    default:
+                        break;
+                }
+
+                var id = assets.Keys.LastOrDefault();
+                assets.Add(++id, asset);
+                UpdateAssetsDataGrid();
+            }
+
+        }
+
+        /// <summary>
+        /// Покеазать диалог создания актива недвижимости.
+        /// </summary>
+        private void ShowCreateRealEstateDialog()
+        {
+            Form4 assetDialog = new Form4();
+        }
+
+        /// <summary>
+        /// Покеазать диалог создания актива физического предмета.
+        /// </summary>
+        private void ShowCreateRealObjectDialog()
+        {
+        }
+
 
         /// <summary>
         /// Создать предопределенные активы для демонстрации работы программы.
@@ -65,62 +155,16 @@ namespace EnterpriseAssets
 
             foreach (var asset in assets)
             {
-                assetsDataGrid.Rows.Add(asset.Key, asset.Value.Name, GetAssetType(asset.Value));
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="asset"></param>
-        /// <returns></returns>
-        private string GetAssetType(Asset asset)
-        {
-            switch (asset.Type)
-            {
-                case AssetType.Money:
-                    return "Денежные средства";
-                case AssetType.RealEstate:
-                    return "Недвижимость";
-                case AssetType.RealObject:
-                    return "Физический предмет";
-                default:
-                    return "Неизвестно";
-            }
-        }
-
-        private string GetMoneyType(Money money)
-        {
-            switch (money.MoneyType)
-            {
-                case MoneyType.Cash:
-                    return "Касса";
-                case MoneyType.Bank:
-                    return "Банковский счет";
-                case MoneyType.Another:
-                    return "Другое";
-                default:
-                    return "Неизвестно";
-            }
-        }
-
-        private string GetCurrencyType(Money money)
-        {
-            switch (money.Currency)
-            {
-                case CurrencyType.RUB:
-                    return "Рубли";
-                case CurrencyType.USD:
-                    return "Доллары США";
-                case CurrencyType.EUR:
-                    return "Евро";
-                default:
-                    return "Неизвестно";
+                assetsDataGrid.Rows.Add(asset.Key, asset.Value.Name, AssetTools.GetAssetTypeString(asset.Value.Type));
             }
         }
 
         #endregion
 
-
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Form2 dialog = new Form2();
+            dialog.ShowDialog();
+        }
     }
 }

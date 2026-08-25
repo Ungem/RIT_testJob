@@ -184,6 +184,78 @@ namespace EnterpriseAssets
         public string Measure {  get; set; }
     }
 
+    internal class AssetTools
+    {
+        private static readonly AssetTools _instance = new AssetTools();
+
+        // Глобальная точка доступа
+        public static AssetTools Instance => _instance;
+
+        // Приватный конструктор закрывает создание извне
+        private AssetTools() {}
+
+        /// <summary>
+        /// Получить строку типа актива.
+        /// </summary>
+        /// <param name="type">Тип актива.</param>
+        /// <returns></returns>
+        public static string GetAssetTypeString(AssetType type)
+        {
+            switch (type)
+            {
+                case AssetType.Money:
+                    return "Денежные средства";
+                case AssetType.RealEstate:
+                    return "Недвижимость";
+                case AssetType.RealObject:
+                    return "Физический предмет";
+                default:
+                    return "Неизвестно";
+            }
+        }
+
+        /// <summary>
+        /// Получить строку типа денежных средств.
+        /// </summary>
+        /// <param name="type">Тип денежных средств.</param>
+        /// <returns></returns>
+        public static string GetMoneyTypeString(MoneyType type)
+        {
+            switch (type)
+            {
+                case MoneyType.Cash:
+                    return "Касса";
+                case MoneyType.Bank:
+                    return "Банковский счет";
+                case MoneyType.Another:
+                    return "Другое";
+                default:
+                    return "Неизвестно";
+            }
+        }
+
+        /// <summary>
+        /// Получить строку типа валюты.
+        /// </summary>
+        /// <param name="currency">Валюта</param>
+        /// <returns></returns>
+        public static string GetCurrencyTypeString(CurrencyType currency)
+        {
+            switch (currency)
+            {
+                case CurrencyType.RUB:
+                    return "Рубли";
+                case CurrencyType.USD:
+                    return "Доллары США";
+                case CurrencyType.EUR:
+                    return "Евро";
+                default:
+                    return "Неизвестно";
+            }
+        }
+
+    }
+
 
     #endregion
 
@@ -192,7 +264,7 @@ namespace EnterpriseAssets
     /// <summary>
     /// Тип актива
     /// </summary>
-    enum AssetType
+    public enum AssetType
     {
         /// <summary>
         /// Денежные средства
@@ -211,7 +283,7 @@ namespace EnterpriseAssets
     /// <summary>
     /// Тип денежных средств
     /// </summary>
-    enum MoneyType
+    public enum MoneyType
     {
         /// <summary>
         /// Касса
@@ -230,7 +302,7 @@ namespace EnterpriseAssets
     /// <summary>
     /// Валюты
     /// </summary>
-    enum CurrencyType
+    public enum CurrencyType
     {
         /// <summary>
         /// Рубли
