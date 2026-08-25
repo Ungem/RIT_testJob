@@ -15,30 +15,83 @@ namespace EnterpriseAssets
         public Form3()
         {
             InitializeComponent();
-            //Тип средств
-            moneyTypeComboBox.Items.Clear();
-            moneyTypeComboBox.Items.Add(AssetTools.GetMoneyTypeString(MoneyType.Cash));
-            moneyTypeComboBox.Items.Add(AssetTools.GetMoneyTypeString(MoneyType.Bank));
-            moneyTypeComboBox.Items.Add(AssetTools.GetMoneyTypeString(MoneyType.Another));
-            //Валюта
-            currencyComboBox.Items.Clear();
-            currencyComboBox.Items.Add(AssetTools.GetCurrencyTypeString(CurrencyType.RUB));
-            currencyComboBox.Items.Add(AssetTools.GetCurrencyTypeString(CurrencyType.USD));
-            currencyComboBox.Items.Add(AssetTools.GetCurrencyTypeString(CurrencyType.EUR));
+            InitilizeValues();
+        }
+
+        internal Form3(Asset asset)
+        {
+            InitializeComponent();
+            InitilizeValues();
+
+            nameTextBox.Text = asset.Name;
+
+            if (asset is Money)
+            {
+                var moneyAsset = asset as Money;
+                SelectedMoneyType = moneyAsset.MoneyType;
+                SelectedCurrencyType = moneyAsset.Currency;
+                Amount = moneyAsset.Amount;
+                amountTextBox.Text = moneyAsset.Amount.ToString();
+
+                if (asset is BankAccount)
+                {
+                    var bankAsset = asset as BankAccount;
+                    AccountNumber = bankAsset.AccountNumber;
+
+                    bankNameTextBox.Text = bankAsset.BankName;
+                    accountNumberTextBox.Text = bankAsset.AccountNumber.ToString();
+                }
+                else if (asset is AlternativePayment)
+                {
+                    var altAsset = asset as AlternativePayment;
+
+                    paymentTypeTextBox.Text = altAsset.PaymentType;
+                }
+            }
+
+            switch (SelectedMoneyType)
+            {
+                case MoneyType.Cash:
+                    moneyTypeComboBox.SelectedItem = moneyTypeComboBox.Items[0];
+                    break;
+                case MoneyType.Bank:
+                    moneyTypeComboBox.SelectedItem = moneyTypeComboBox.Items[1];
+                    break;
+                case MoneyType.Another:
+                    moneyTypeComboBox.SelectedItem = moneyTypeComboBox.Items[2];
+                    break;
+            }
+
+            switch (SelectedCurrencyType)
+            {
+                case CurrencyType.RUB:
+                    currencyComboBox.SelectedItem = currencyComboBox.Items[0];
+                    break;
+                case CurrencyType.USD:
+                    currencyComboBox.SelectedItem = currencyComboBox.Items[1];
+                    break;
+                case CurrencyType.EUR:
+                    currencyComboBox.SelectedItem = currencyComboBox.Items[2];
+                    break;
+            }
+
         }
 
         /// <summary>
-        /// Выбранный тип денежных средств.
+        /// Выбранный тип денежных средств
         /// </summary>
         internal MoneyType SelectedMoneyType;
         /// <summary>
-        /// Выбранная валюта.
+        /// Выбранная валюта
         /// </summary>
         internal CurrencyType SelectedCurrencyType;
         /// <summary>
-        /// Сумма.
+        /// Сумма
         /// </summary>
         internal decimal Amount = 0;
+        /// <summary>
+        /// Номер счета
+        /// </summary>
         internal int AccountNumber = 0;
 
         #region События формы
@@ -85,11 +138,11 @@ namespace EnterpriseAssets
 
         private void currencyComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (moneyTypeComboBox.SelectedIndex == 0)
+            if (currencyComboBox.SelectedIndex == 0)
                 SelectedCurrencyType = CurrencyType.RUB;
-            else if (moneyTypeComboBox.SelectedIndex == 1)
+            else if (currencyComboBox.SelectedIndex == 1)
                 SelectedCurrencyType = CurrencyType.USD;
-            else if (moneyTypeComboBox.SelectedIndex == 2)
+            else if (currencyComboBox.SelectedIndex == 2)
                 SelectedCurrencyType = CurrencyType.EUR;
         }
 
@@ -147,6 +200,23 @@ namespace EnterpriseAssets
                 default:
                     break;
             }
+        }
+
+        /// <summary>
+        /// Инициализировать значения на форме.
+        /// </summary>
+        private void InitilizeValues()
+        {
+            //Тип средств
+            moneyTypeComboBox.Items.Clear();
+            moneyTypeComboBox.Items.Add(AssetTools.GetMoneyTypeString(MoneyType.Cash));
+            moneyTypeComboBox.Items.Add(AssetTools.GetMoneyTypeString(MoneyType.Bank));
+            moneyTypeComboBox.Items.Add(AssetTools.GetMoneyTypeString(MoneyType.Another));
+            //Валюта
+            currencyComboBox.Items.Clear();
+            currencyComboBox.Items.Add(AssetTools.GetCurrencyTypeString(CurrencyType.RUB));
+            currencyComboBox.Items.Add(AssetTools.GetCurrencyTypeString(CurrencyType.USD));
+            currencyComboBox.Items.Add(AssetTools.GetCurrencyTypeString(CurrencyType.EUR));
         }
 
         #endregion

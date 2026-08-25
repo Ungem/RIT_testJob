@@ -58,6 +58,7 @@
             this.editButton.TabIndex = 1;
             this.editButton.Text = "Редактировать";
             this.editButton.UseVisualStyleBackColor = true;
+            this.editButton.Click += new System.EventHandler(this.editButton_Click);
             // 
             // deleteButton
             // 
@@ -67,6 +68,7 @@
             this.deleteButton.TabIndex = 2;
             this.deleteButton.Text = "Удалить";
             this.deleteButton.UseVisualStyleBackColor = true;
+            this.deleteButton.Click += new System.EventHandler(this.deleteButton_Click);
             // 
             // groupBox1
             // 
@@ -87,16 +89,18 @@
             this.AssetTypeColumn});
             this.assetsDataGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             this.assetsDataGrid.Location = new System.Drawing.Point(3, 16);
+            this.assetsDataGrid.MultiSelect = false;
             this.assetsDataGrid.Name = "assetsDataGrid";
+            this.assetsDataGrid.ReadOnly = true;
             this.assetsDataGrid.Size = new System.Drawing.Size(450, 407);
             this.assetsDataGrid.TabIndex = 0;
             // 
             // IdColumn
             // 
+            this.IdColumn.FillWeight = 50F;
             this.IdColumn.HeaderText = "ИД";
             this.IdColumn.Name = "IdColumn";
             this.IdColumn.ReadOnly = true;
-            this.IdColumn.Visible = false;
             // 
             // AssetNameColumn
             // 
